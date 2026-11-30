@@ -158,19 +158,14 @@ const TEKSTIT = {
 // vastineet. Jos tagi puuttuu tästä, se näytetään suomeksi.
 const TAGIT_EN = {
   "craft beer": "craft beer",
-  "drinkit": "cocktails",
   "karaoke": "karaoke",
-  "lautapelit": "board games",
   "livemusiikki": "live music",
   "myöhään auki": "open late",
-  "opiskelijameininki": "student vibe",
   "pelit": "games",
   "ruokaa": "food",
   "sauna": "sauna",
   "terassi": "terrace",
   "urheilu": "sports",
-  "vegaani": "vegan",
-  "viinit": "wine",
-  "viski": "whisky",
+  "viinit ja drinkit": "wine & cocktails",
   "yökerho": "nightclub",
 };

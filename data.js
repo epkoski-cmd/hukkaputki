@@ -243,7 +243,7 @@ const BAARIT = [
     lat: 60.185693, lon: 24.824374,
     kuvaus: "Taideopiskelijoiden pyörittämä ravintola, baari ja kahvila. Ruoka on vegaanista.",
     kuvausEn: "Restaurant, bar and café run by art students. The food is vegan.",
-    tagit: ["opiskelijameininki", "ruokaa", "vegaani"],
+    tagit: ["ruokaa"],
     tarkistettu: true,
     piilohelmi: "Opiskelijoiden itse pyörittämä baari keskellä kampusta.",
     piilohelmiEn: "A bar run by the students themselves, right in the middle of campus.",
@@ -263,7 +263,7 @@ const BAARIT = [
     lat: 60.184009, lon: 24.836432,
     kuvaus: "Radisson Blu -hotellin bistro meren rannalla. Valikoituja oluita ja viinejä sekä merenrantaterassi kesällä.",
     kuvausEn: "Seaside bistro of the Radisson Blu hotel. Selected beers and wines, plus a waterfront terrace in summer.",
-    tagit: ["viinit", "terassi", "ruokaa"],
+    tagit: ["viinit ja drinkit", "terassi", "ruokaa"],
     tarkistettu: true,
   },
 
@@ -362,7 +362,7 @@ const BAARIT = [
     lat: 60.1592649, lon: 24.7364875,
     kuvaus: "Kattobaari Hotel Mattsin 7. kerroksessa. Kesäisin kuohuviiniä, viinejä ja drinkkejä, kesäviikonloppuisin livemusiikkia.",
     kuvausEn: "Rooftop bar on the 7th floor of Hotel Matts. Sparkling wine, wines and cocktails in summer, live music on summer weekends.",
-    tagit: ["viinit", "drinkit", "terassi", "livemusiikki"],
+    tagit: ["viinit ja drinkit", "terassi", "livemusiikki"],
     tarkistettu: true,
   },
   // O'Learys Iso Omena (id o-learys-iso-omena, placeId ChIJT7zBlx31jUYRqoJtH-P4CmM)
@@ -376,7 +376,7 @@ const BAARIT = [
     lat: 60.159764, lon: 24.7383,
     kuvaus: "Viihdekeskus Iso Omenan kupeessa: päivällä lounasbuffet, illalla sportsbar, karaoke, biljardi, darts ja yökerho. Auki joka päivä aamusta pikkutunneille.",
     kuvausEn: "Entertainment venue next to Iso Omena: lunch buffet by day, then sports bar, karaoke, pool, darts and a nightclub. Open every day from morning until the small hours.",
-    tagit: ["yökerho", "karaoke", "urheilu", "ruokaa", "myöhään auki"],
+    tagit: ["yökerho", "karaoke", "urheilu", "ruokaa", "myöhään auki", "pelit"],
     tarkistettu: true,
   },
 
@@ -435,7 +435,7 @@ const BAARIT = [
     lat: 60.148933, lon: 24.6554783,
     kuvaus: "Helsingin Satama Bar & Bistro -ravintoloiden Espoon toimipaikka Lippulaivassa, avattu 2026. Ketjun ohjelmassa on mm. stand up-, peli- ja karaokeiltoja sekä livemusiikkia.",
     kuvausEn: "The Espoo branch of Helsinki's Satama Bar & Bistro restaurants, opened in Lippulaiva in 2026. The chain's programme includes stand-up, game and karaoke nights and live music.",
-    tagit: ["ruokaa", "livemusiikki", "karaoke"],
+    tagit: ["ruokaa", "livemusiikki", "karaoke", "pelit"],
     tarkistettu: true,
   },
   {
@@ -461,7 +461,7 @@ const BAARIT = [
     lat: 60.1545446, lon: 24.6352635,
     kuvaus: "Kivenlahtelaisen viski- ja olutharrastajan perustaman neljän baarin ketjun ravintola aivan metroaseman vieressä. Laaja, vaihtuva valikoima pienpanimo-oluita ja viskejä.",
     kuvausEn: "Part of a four-bar chain founded by a Kivenlahti-born whisky and beer enthusiast, right next to the metro station. A wide, changing selection of craft beers and whiskies.",
-    tagit: ["craft beer", "viski"],
+    tagit: ["craft beer"],
     tarkistettu: true,
   },
   {
@@ -485,7 +485,7 @@ const BAARIT = [
     lat: 60.1539116, lon: 24.6350899,
     kuvaus: "Lähiöpubi Kivenlahden keskustassa. Ohjelmassa mm. bingoa, DJ-iltoja, Euroviisujen katsomista ja Halloween-juhlia, ja pöydistä löytyy lauta- ja korttipelejä.",
     kuvausEn: "Neighbourhood pub in central Kivenlahti. The programme includes bingo, DJ nights, Eurovision viewing and Halloween parties, plus board and card games on the tables.",
-    tagit: ["lautapelit"],
+    tagit: ["pelit"],
     tarkistettu: true,
   },
   {
