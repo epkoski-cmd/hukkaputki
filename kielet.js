@@ -70,6 +70,15 @@ const TEKSTIT = {
           testaa oma alkoholinkäyttösi, chat ja neuvontapalvelu</li>
         <li>Hätätilanteessa soita 112.</li>
       </ul>`,
+    // Etusivu (app.js)
+    etuOtsikko: "Näin se toimii",
+    etuAskel1: "🚇 <strong>Pistä putki päälle:</strong> arvomme muutaman baarin metrolinjan varrelta.",
+    etuAskel2: "🚶 <strong>Jää pois ja kävele:</strong> jokainen paikka on lyhyen kävelyn päässä asemalta.",
+    etuAskel3: "🏅 <strong>Merkitse käydyt</strong> ja kerää saavutuksia. Tiedot jäävät vain sinun selaimeesi.",
+    etuAsemat: "Hyppää asemalle",
+    etuBaareja: "{n} baaria",
+    etuBaari1: "1 baari",
+    etuEiBaareja: "ei vielä baareja",
     // Käydyt paikat ja saavutukset (saavutukset.js)
     naviSaavutukset: "🏅 Saavutukset",
     kavinTaalla: "Kävin täällä",
@@ -171,6 +180,15 @@ const TEKSTIT = {
           call <a href="tel:080090045">0800 900 45</a> (free, 24/7, website in Finnish)</li>
         <li>In an emergency, call 112.</li>
       </ul>`,
+    // Front page (app.js)
+    etuOtsikko: "How it works",
+    etuAskel1: "🚇 <strong>Start a tube crawl:</strong> we pick a few bars along the metro line.",
+    etuAskel2: "🚶 <strong>Hop off and walk:</strong> every spot is a short walk from the station.",
+    etuAskel3: "🏅 <strong>Mark your visits</strong> and collect achievements. They stay in your browser only.",
+    etuAsemat: "Jump to a station",
+    etuBaareja: "{n} bars",
+    etuBaari1: "1 bar",
+    etuEiBaareja: "no bars yet",
     // Visited places and achievements (saavutukset.js)
     naviSaavutukset: "🏅 Achievements",
     kavinTaalla: "I've been here",

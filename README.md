@@ -31,7 +31,8 @@ osoitteella `…/hukkaputki/?lang=en`. Uutta baaria lisätessä kirjoita myös
 - `style.css` – ulkoasu (mobiili ensin, leveämmällä näytöllä kaksi saraketta)
 - `data.js` – **asemat ja baarit.** Tätä muokkaamalla lisäät paikkoja.
 - `kielet.js` – sivun tekstit suomeksi ja englanniksi sekä tagien käännökset
-- `app.js` – piirtää listan, laskee kävelyajat ja hoitaa suodattimet ja kielen
+- `app.js` – piirtää etusivun ja listan, laskee kävelyajat ja hoitaa suodattimet ja kielen.
+  Koko lista on piilossa, kunnes se avataan "Kaikki mestat" -napista tai etusivun asemasta.
 - `putki.js` – putkigeneraattori: valinnat, arvonta, tulos ja jakolinkki
 - `saavutukset.js` – "Kävin täällä" -merkinnät ja saavutukset. Käynnit tallentuvat
   vain käyttäjän omaan selaimeen (localStorage), ei palvelimelle.

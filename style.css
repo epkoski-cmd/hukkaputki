@@ -10,6 +10,9 @@
 
 * { box-sizing: border-box; }
 
+/* hidden-määre piilottaa aina, vaikka elementille olisi annettu display-tyyli */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -618,3 +621,94 @@ footer {
 }
 
 .ilmoitus.on-nakyvissa { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- Etusivu ---------- */
+.etusivu { padding: 8px 0 32px; }
+
+.etusivu h2 { font-size: 1.15rem; margin: 18px 0 8px; }
+
+/* Kolme askelta: "näin se toimii" */
+.etu-askeleet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.etu-askeleet li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+@media (min-width: 700px) {
+  .etu-askeleet { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Asemat pienoiskoossa: oranssi linja ja pallot kuten listassa */
+.etu-linja {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.etu-linja li { position: relative; padding-left: 26px; }
+
+/* Linja */
+.etu-linja li::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--metro);
+}
+
+.etu-linja li:first-child::before { top: 50%; }
+.etu-linja li:last-child::before { bottom: 50%; }
+
+/* Asemapallo */
+.etu-linja li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--metro);
+}
+
+.etu-asema {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.etu-asema:hover:not(:disabled) { background: #fff0e8; }
+
+.etu-asema-nimi { font-weight: 600; }
+
+.etu-asema-maara { font-size: 0.85rem; color: #9a3a0a; white-space: nowrap; }
+
+.etu-asema:disabled { cursor: default; }
+.etu-asema:disabled .etu-asema-nimi { font-weight: 400; color: var(--muted); }
+.etu-asema:disabled .etu-asema-maara { color: var(--muted); }
+
+/* Asemaan vierittäessä otsikko ei jää aivan ruudun yläreunaan kiinni */
+.station { scroll-margin-top: 12px; }

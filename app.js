@@ -64,6 +64,7 @@ function vaihdaKieli(uusi) {
   history.replaceState(null, "", osoite);
   paivitaKiinteatTekstit();
   piirraSuodattimet();
+  piirraEtusivu();
   piirraLinja();
   piirraPutki(); // putki.js
   piirraSaavutukset(); // saavutukset.js
@@ -414,6 +415,9 @@ function piirraLinja() {
   kartat.forEach((k) => k.remove());
   kartat = [];
   linja.innerHTML = ""; // tyhjennetään ja piirretään uudelleen
+  // Lista piirretään vasta, kun se avataan. Piilossa olevaan osioon
+  // Leaflet-kartat eivät osaisi laskea kokoaan oikein.
+  if (!listaAuki) return;
 
   for (const asema of ASEMAT) {
     // Aseman baarit, suodatettuna ja lähimmästä kauimpaan.
@@ -424,6 +428,7 @@ function piirraLinja() {
 
     const osio = document.createElement("article");
     osio.className = "station";
+    osio.id = `asema-${asema.id}`; // etusivun asemalinkit vierittävät tänne
     osio.innerHTML = `
       <h2>${asema.nimi}</h2>
       <p class="station-meta">${asema.linjat}</p>
@@ -487,7 +492,98 @@ function baariKortti(asema, baari) {
   return kortti;
 }
 
+// ---------- Etusivu ja koko lista ----------
+
+// Onko koko lista (suodattimet + asemat) auki? Etusivulla se on piilossa,
+// jotta sivu on kevyt ja Googlelta haetaan tietoja vain, kun niitä katsotaan.
+let listaAuki = false;
+
+// Etusivu: kolme askelta ("näin se toimii") ja asemat linjan järjestyksessä.
+// Aseman painallus avaa listan ja vierittää sen asemaan.
+function piirraEtusivu() {
+  const osio = document.getElementById("etusivu");
+  const asemat = ASEMAT.map((asema) => {
+    const n = BAARIT.filter((b) => b.asema === asema.id).length;
+    const maara = n === 0 ? t("etuEiBaareja") : n === 1 ? t("etuBaari1") : t("etuBaareja", n);
+    return `
+      <li>
+        <button type="button" class="etu-asema" data-asema="${asema.id}" ${n === 0 ? "disabled" : ""}>
+          <span class="etu-asema-nimi">${asema.nimi}</span>
+          <span class="etu-asema-maara">${maara}</span>
+        </button>
+      </li>`;
+  }).join("");
+
+  osio.innerHTML = `
+    <h2>${t("etuOtsikko")}</h2>
+    <ol class="etu-askeleet">
+      <li>${t("etuAskel1")}</li>
+      <li>${t("etuAskel2")}</li>
+      <li>${t("etuAskel3")}</li>
+    </ol>
+    <h2>${t("etuAsemat")}</h2>
+    <ul class="etu-linja">${asemat}</ul>
+  `;
+  osio.querySelectorAll("[data-asema]").forEach((nappi) => {
+    nappi.addEventListener("click", () => avaaLista(`asema-${nappi.dataset.asema}`));
+  });
+}
+
+// Näyttää etusivun tai koko listan (ei koskaan molempia).
+function naytaLista(auki) {
+  listaAuki = auki;
+  document.getElementById("etusivu").hidden = auki;
+  document.getElementById("kaikki").hidden = !auki;
+  document.getElementById("line").hidden = !auki;
+  piirraLinja();
+}
+
+// Avaa listan ja vierittää annettuun kohtaan (oletuksena listan alkuun).
+function avaaLista(kohdeId = "kaikki") {
+  if (!listaAuki) naytaLista(true);
+  const kohde = document.getElementById(kohdeId);
+  if (kohdeId === "kaikki") {
+    kohde.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  // Asemaan hypätään heti. Tarttuva suodatinpalkki peittäisi otsikon,
+  // joten jätetään sille tilaa.
+  const kohdista = () => {
+    const palkki = document.getElementById("kaikki").offsetHeight;
+    const y = kohde.getBoundingClientRect().top + window.scrollY - palkki - 8;
+    window.scrollTo({ top: y, behavior: "instant" });
+  };
+  kohdista();
+
+  // Aseman yläpuolelle latautuu hetken päästä Googlen kuvia, jotka työntäisivät
+  // aseman alas. Siksi kohdistetaan uudelleen aina, kun lista muuttaa kokoaan,
+  // kunnes käyttäjä vierittää itse tai 4 sekuntia on kulunut.
+  const vahti = new ResizeObserver(kohdista);
+  vahti.observe(document.getElementById("line"));
+  const lopeta = () => {
+    vahti.disconnect();
+    for (const tapahtuma of ["wheel", "touchstart", "keydown"]) {
+      window.removeEventListener(tapahtuma, lopeta);
+    }
+  };
+  for (const tapahtuma of ["wheel", "touchstart", "keydown"]) {
+    window.addEventListener(tapahtuma, lopeta, { passive: true });
+  }
+  setTimeout(lopeta, 4000);
+}
+
+// "Kaikki mestat" avaa listan.
+document.getElementById("navi-kaikki").addEventListener("click", (e) => {
+  e.preventDefault();
+  avaaLista();
+});
+
+// Logo vie etusivulle: lista suljetaan.
+document.getElementById("koti-linkki").addEventListener("click", () => naytaLista(false));
+
 // ---------- Käynnistys ----------
 paivitaKiinteatTekstit();
 piirraSuodattimet();
-piirraLinja();
+piirraEtusivu();
+// Osoite …#kaikki avaa listan suoraan (esim. kirjanmerkistä).
+if (location.hash === "#kaikki") avaaLista();
