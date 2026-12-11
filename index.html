@@ -27,7 +27,7 @@
   <!-- Leaflet: ilmainen karttakirjasto. "integrity" varmistaa, että tiedosto on aito. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <header>
@@ -44,6 +44,7 @@
     <nav class="paanavi" aria-label="Navigaatio">
       <a href="#putki" id="navi-putki" class="putki-nappi" data-teksti="naviPutki">🚇 Pistetään putki päälle</a>
       <a href="#kaikki" id="navi-kaikki" class="putki-nappi-toissijainen" data-teksti="naviKaikki">📍 Kaikki mestat</a>
+      <a href="#saavutukset" id="navi-saavutukset" class="putki-nappi-toissijainen" data-teksti="naviSaavutukset">🏅 Saavutukset</a>
     </nav>
   </header>
 
@@ -53,6 +54,9 @@
       <div id="putki-valinnat" hidden></div>
       <div id="putki-tulos"></div>
     </section>
+
+    <!-- Omat saavutukset. saavutukset.js täyttää tämän, kun navista avataan. -->
+    <section id="saavutukset" class="saavutukset" aria-label="Saavutukset" hidden></section>
 
     <!-- Suodatinnapit. app.js täyttää tämän tagien perusteella. -->
     <section id="kaikki" class="filters" aria-label="Suodattimet">
@@ -64,18 +68,22 @@
     <section id="line" aria-label="Metroasemat"></section>
   </main>
 
+  <!-- Ilmoitus uudesta saavutuksesta (näkyy hetken ruudun alalaidassa). -->
+  <div id="ilmoitus" class="ilmoitus" role="status" aria-live="polite"></div>
+
   <!-- Alatunnisteen tekstit tulevat kielet.js:stä (kohta "alatunniste"). -->
   <footer id="footer"></footer>
 
   <!-- Ensin karttakirjasto ja data, sitten sovelluslogiikka.
-       ?v=7 on versionumero: kasvata sitä aina, kun muutat tiedostoja, niin
+       ?v=9 on versionumero: kasvata sitä aina, kun muutat tiedostoja, niin
        selain hakee uudet versiot eikä käytä vanhoja välimuistista. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=8"></script>
-  <script src="kielet.js?v=8"></script>
-  <script src="app.js?v=8"></script>
-  <script src="putki.js?v=8"></script>
+  <script src="data.js?v=9"></script>
+  <script src="kielet.js?v=9"></script>
+  <script src="saavutukset.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+  <script src="putki.js?v=9"></script>
 
   <!-- GoatCounter: yksityisyyttä kunnioittava kävijätilasto, ei evästeitä.
        Ei laske käyntejä localhostista. https://www.goatcounter.com -->

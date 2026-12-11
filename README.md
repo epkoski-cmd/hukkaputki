@@ -33,6 +33,8 @@ osoitteella `…/hukkaputki/?lang=en`. Uutta baaria lisätessä kirjoita myös
 - `kielet.js` – sivun tekstit suomeksi ja englanniksi sekä tagien käännökset
 - `app.js` – piirtää listan, laskee kävelyajat ja hoitaa suodattimet ja kielen
 - `putki.js` – putkigeneraattori: valinnat, arvonta, tulos ja jakolinkki
+- `saavutukset.js` – "Kävin täällä" -merkinnät ja saavutukset. Käynnit tallentuvat
+  vain käyttäjän omaan selaimeen (localStorage), ei palvelimelle.
 - `kuvat/` – jakokuva (`jakokuva.svg` → `.png`) ja ikonit (`favicon.svg`,
   `apple-touch-icon.png`). Muokkaa SVG:tä ja aja `sh kuvat/tee-png.sh`,
   niin PNG:t päivittyvät (vaatii Chromen).
@@ -44,7 +46,7 @@ osoitteella `…/hukkaputki/?lang=en`. Uutta baaria lisätessä kirjoita myös
 ## Julkaisu
 - Sivu: https://epkoski-cmd.github.io/hukkaputki/ (GitHub Pages, `main`-haara).
   Jokainen push mainiin päivittää sivun noin minuutissa.
-- Kun muutat `style.css`-, `data.js`-, `kielet.js`-, `app.js`- tai `putki.js`-tiedostoa,
+- Kun muutat `style.css`-, `data.js`-, `kielet.js`-, `app.js`-, `putki.js`- tai `saavutukset.js`-tiedostoa,
   kasvata `index.html`:ssä niiden perässä olevaa versionumeroa (`?v=2` → `?v=3`).
   Muuten selain voi käyttää vanhaa tiedostoa välimuistista (GitHub Pages
   pitää tiedostoja välimuistissa 10 minuuttia).

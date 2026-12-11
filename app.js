@@ -66,6 +66,7 @@ function vaihdaKieli(uusi) {
   piirraSuodattimet();
   piirraLinja();
   piirraPutki(); // putki.js
+  piirraSaavutukset(); // saavutukset.js
 }
 
 document.querySelectorAll(".lang-switch button").forEach((nappi) => {
@@ -469,6 +470,7 @@ function baariKortti(asema, baari) {
     ${baari.piilohelmi ? `<p class="gem-why"><strong>${t("miksiHelmi")}</strong> ${kaannos(baari, "piilohelmi")}</p>` : ""}
     ${baari.tarkistettu ? "" : `<p class="unverified">${t("tarkistamaton")}</p>`}
     ${baari.tagit.length ? `<ul class="tags">${baari.tagit.map((tagi) => `<li>${tagiTeksti(tagi)}</li>`).join("")}</ul>` : ""}
+    ${kaynninNappi(baari)}
     <div class="links">
       <a href="${googleMapsLinkki(baari)}" target="_blank" rel="noopener">${t("avaaMapsissa")}</a>
       <a href="${reittiLinkki(asema, baari)}" target="_blank" rel="noopener">${t("kavelyreitti")}</a>

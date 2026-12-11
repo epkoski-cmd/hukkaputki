@@ -70,6 +70,35 @@ const TEKSTIT = {
           testaa oma alkoholinkäyttösi, chat ja neuvontapalvelu</li>
         <li>Hätätilanteessa soita 112.</li>
       </ul>`,
+    // Käydyt paikat ja saavutukset (saavutukset.js)
+    naviSaavutukset: "🏅 Saavutukset",
+    kavinTaalla: "Kävin täällä",
+    kayty: "✓ Käyty",
+    uusiSaavutus: "🏅 Uusi saavutus:",
+    saavOtsikko: "Omat saavutukset",
+    saavBaareja: "Baareja",
+    saavAsemia: "Asemia",
+    saavHelmia: "Piilohelmiä",
+    saavOhje: "Merkitse baari käydyksi baarikortin \"Kävin täällä\" -napista, niin saavutukset alkavat kertyä.",
+    saavYksityisyys: "🔒 Käynnit tallentuvat vain tähän selaimeen. Ei tiliä, eikä kukaan muu näe niitä.",
+    saavTyhjenna: "Tyhjennä käynnit",
+    saavTyhjennaVarmistus: "Poistetaanko kaikki käyntimerkinnät tästä selaimesta?",
+    saav_ensimmainen: "Ensimmäinen pysäkki",
+    saav_ensimmainen_kuvaus: "Käy ensimmäisessä baarissa.",
+    saav_asemat3: "Asemasta asemaan",
+    saav_asemat3_kuvaus: "Käy baarissa kolmella eri asemalla.",
+    saav_helmi: "Helmenetsijä",
+    saav_helmi_kuvaus: "Löydä ensimmäinen piilohelmi.",
+    saav_helmetKaikki: "Helmenkalastaja",
+    saav_helmetKaikki_kuvaus: "Käy kaikissa piilohelmissä.",
+    saav_paastaPaahan: "Päästä päähän",
+    saav_paastaPaahan_kuvaus: "Käy baarissa linjan molemmissa päissä, Lauttasaaressa ja Kivenlahdessa.",
+    saav_kivenlahti: "Kivenlahden kortteli",
+    saav_kivenlahti_kuvaus: "Käy kaikissa Kivenlahden baareissa.",
+    saav_kokoLinja: "Koko linja",
+    saav_kokoLinja_kuvaus: "Käy baarissa jokaisella asemalla, jolla on baareja.",
+    saav_kaikki: "Kaikki mestat",
+    saav_kaikki_kuvaus: "Käy jokaisessa listan baarissa.",
     alatunniste: `
       <p>Kävelyajat ovat arvioita linnuntien perusteella.
         Baarien arvosanat, kuvat ja aukioloajat: Google Maps.</p>
@@ -142,6 +171,35 @@ const TEKSTIT = {
           call <a href="tel:080090045">0800 900 45</a> (free, 24/7, website in Finnish)</li>
         <li>In an emergency, call 112.</li>
       </ul>`,
+    // Visited places and achievements (saavutukset.js)
+    naviSaavutukset: "🏅 Achievements",
+    kavinTaalla: "I've been here",
+    kayty: "✓ Visited",
+    uusiSaavutus: "🏅 New achievement:",
+    saavOtsikko: "Your achievements",
+    saavBaareja: "Bars",
+    saavAsemia: "Stations",
+    saavHelmia: "Hidden gems",
+    saavOhje: "Tap \"I've been here\" on a bar card to mark it visited and start collecting achievements.",
+    saavYksityisyys: "🔒 Your visits are saved only in this browser. No account, and nobody else can see them.",
+    saavTyhjenna: "Clear visits",
+    saavTyhjennaVarmistus: "Remove all visit marks from this browser?",
+    saav_ensimmainen: "First stop",
+    saav_ensimmainen_kuvaus: "Visit your first bar.",
+    saav_asemat3: "Station hopper",
+    saav_asemat3_kuvaus: "Visit a bar at three different stations.",
+    saav_helmi: "Gem hunter",
+    saav_helmi_kuvaus: "Find your first hidden gem.",
+    saav_helmetKaikki: "Pearl diver",
+    saav_helmetKaikki_kuvaus: "Visit every hidden gem.",
+    saav_paastaPaahan: "End to end",
+    saav_paastaPaahan_kuvaus: "Visit a bar at both ends of the line, Lauttasaari and Kivenlahti.",
+    saav_kivenlahti: "The Kivenlahti block",
+    saav_kivenlahti_kuvaus: "Visit every bar in Kivenlahti.",
+    saav_kokoLinja: "The whole line",
+    saav_kokoLinja_kuvaus: "Visit a bar at every station that has bars.",
+    saav_kaikki: "Every last spot",
+    saav_kaikki_kuvaus: "Visit every bar on the list.",
     alatunniste: `
       <p>Walking times are estimates based on straight-line distance.
         Bar ratings, photos and opening hours: Google Maps.</p>

@@ -529,3 +529,92 @@ footer {
     padding: 0;
   }
 }
+
+/* ---------- Käydyt paikat ja saavutukset ---------- */
+/* "Kävin täällä" -nappi baarikortissa */
+.kaynti-nappi {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.kaynti-nappi[aria-pressed="true"] {
+  background: #e7f5ec;
+  border-color: #1e7a3c;
+  color: #1e7a3c;
+}
+
+/* Saavutukset-osio (avataan navigaatiosta) */
+.saavutukset {
+  margin: 8px 0 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  scroll-margin-top: 8px;
+}
+
+.saavutukset h2 { margin: 0 0 4px; font-size: 1.3rem; }
+
+.saavutus-luvut { margin: 0 0 12px; color: var(--muted); }
+.saavutus-luvut strong { color: var(--ink); }
+
+.saavutus-lista {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.saavutus {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  opacity: 0.7;
+}
+
+.saavutus.on-ansaittu { background: #fff0e8; opacity: 1; }
+
+.saavutus-merkki { font-size: 1.4rem; }
+
+.saavutus-kuvaus { display: block; font-size: 0.85rem; color: var(--muted); }
+
+.saavutus-edistys { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.on-ansaittu .saavutus-edistys { color: #1e7a3c; }
+
+.saavutus-yksityisyys { font-size: 0.8rem; color: var(--muted); }
+
+/* Ilmoitus uudesta saavutuksesta ruudun alalaidassa */
+.ilmoitus {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 1000;           /* karttojen yläpuolelle */
+  width: max-content;      /* ilmoitus on tekstinsä levyinen… */
+  max-width: calc(100% - 32px); /* …mutta ei leveämpi kuin ruutu */
+  padding: 10px 18px;
+  border-radius: 16px;
+  text-align: center;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, 150%);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+  pointer-events: none;
+}
+
+.ilmoitus.on-nakyvissa { transform: translate(-50%, 0); opacity: 1; }
